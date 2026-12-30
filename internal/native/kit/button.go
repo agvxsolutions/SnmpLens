@@ -123,6 +123,9 @@ func (b ButtonStyle) draw(gtx C) D {
 		// The neutral fill, at half as the other controls are: what somebody's role
 		// leaves off is beside what it does not, for as long as they are here.
 		bg = b.th.C.Control
+		// What a filled button carries is made for its own fill, and is lost
+		// on this one.
+		fg = b.th.C.Text
 		fade := func(c color.NRGBA) color.NRGBA { c.A = uint8(float32(c.A)*0.5 + 0.5); return c }
 		bg, border, fg = fade(bg), fade(border), fade(fg)
 	}

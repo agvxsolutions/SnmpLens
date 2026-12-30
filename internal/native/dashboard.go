@@ -512,8 +512,8 @@ func (u *ui) boardTab(gtx C, click *widget.Clickable, active bool, b board) D {
 			r := image.Rectangle{Max: dims.Size}
 			switch {
 			case active:
-				kit.Fill(gtx, kit.Wash(u.th.C.Accent, 0.15), r, gtx.Dp(5))
-				kit.Outline(gtx, kit.Wash(u.th.C.Accent, 0.4), r, gtx.Dp(5), gtx.Dp(1))
+				kit.Fill(gtx, u.th.C.Selected(u.th.C.Card), r, gtx.Dp(5))
+				kit.Outline(gtx, kit.Mix(u.th.C.Accent, u.th.C.Card, 0.4), r, gtx.Dp(5), gtx.Dp(1))
 			case click.Hovered():
 				kit.Fill(gtx, u.th.C.Hover(), r, gtx.Dp(5))
 			}

@@ -2,8 +2,9 @@
  * Categorical palette for monitoring charts.
  *
  * Both modes are selected (the dark column is the same eight hues re-stepped
- * for the dark surface, not an automatic flip) and were validated against this
- * app's real chart surfaces — light #f5f5f5, dark #2a2a2a — for the lightness
+ * for the dark surface, not an automatic flip), as soft as the palette around
+ * them allows, and were validated against this app's chart surfaces — light
+ * #f5f3ee, dark #1b1e24 — for the lightness
  * band, chroma floor, colour-vision-deficiency separation, the normal-vision
  * floor and contrast. Do not re-order or edit a hex without re-running the
  * validator: the slot ORDER is what keeps adjacent series distinguishable.
@@ -12,8 +13,8 @@
  * a hue and break identity, so callers cap the plotted series (see MAX_SERIES)
  * and fold the rest into the table view.
  */
-const LIGHT = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948'];
-const DARK  = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767'];
+const LIGHT = ['#4072aa', '#9a5337', '#1b8e77', '#a3782f', '#9a5479', '#567b39', '#7a76bb', '#b5655f'];
+const DARK  = ['#5b8dc7', '#b96d53', '#44af98', '#c2914d', '#b56d94', '#719d5c', '#9791d8', '#d5827b'];
 
 /** Maximum number of series that can be drawn while keeping colours distinct. */
 export const MAX_SERIES = LIGHT.length;

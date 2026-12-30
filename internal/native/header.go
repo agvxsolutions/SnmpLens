@@ -200,9 +200,9 @@ func (u *ui) targetsButton(gtx C, h head, compact bool) D {
 		})
 		call := m.Stop()
 		r := image.Rectangle{Max: dims.Size}
-		bg, border := kit.Wash(c.Accent, 0.15), kit.Wash(c.Accent, 0.4)
+		bg, border := c.Selected(c.Cell), kit.Mix(c.Accent, c.Cell, 0.4)
 		if click.Hovered() {
-			bg, border = kit.Wash(c.Accent, 0.3), c.Accent
+			bg, border = kit.Mix(c.Accent, c.Cell, 0.25), c.Accent
 		}
 		kit.Fill(gtx, bg, r, gtx.Dp(6))
 		kit.Outline(gtx, border, r, gtx.Dp(6), gtx.Dp(1))

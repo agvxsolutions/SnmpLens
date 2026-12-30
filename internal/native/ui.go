@@ -33,8 +33,8 @@ type (
 
 // The chart palette of utils/chartPalette.js: series are told apart by it in
 // both themes.
-var palette = []color.NRGBA{rgb(0x3987e5), rgb(0xd95926), rgb(0x199e70), rgb(0xc98500),
-	rgb(0xd55181), rgb(0x008300), rgb(0x9085e9), rgb(0xe66767)}
+var palette = []color.NRGBA{rgb(0x5b8dc7), rgb(0xb96d53), rgb(0x44af98), rgb(0xc2914d),
+	rgb(0xb56d94), rgb(0x719d5c), rgb(0x9791d8), rgb(0xd5827b)}
 
 func rgb(c uint32) color.NRGBA {
 	return color.NRGBA{R: uint8(c >> 16), G: uint8(c >> 8), B: uint8(c), A: 0xff}

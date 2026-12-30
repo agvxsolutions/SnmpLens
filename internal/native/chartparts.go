@@ -28,8 +28,8 @@ import (
 
 // The series colours of chartPalette.js, light and dark: eight, never cycled.
 var (
-	lightSeries = []color.NRGBA{rgb(0x2a78d6), rgb(0xeb6834), rgb(0x1baf7a), rgb(0xeda100),
-		rgb(0xe87ba4), rgb(0x008300), rgb(0x4a3aa7), rgb(0xe34948)}
+	lightSeries = []color.NRGBA{rgb(0x4072aa), rgb(0x9a5337), rgb(0x1b8e77), rgb(0xa3782f),
+		rgb(0x9a5479), rgb(0x567b39), rgb(0x7a76bb), rgb(0xb5655f)}
 	maxSeries = len(palette)
 )
 

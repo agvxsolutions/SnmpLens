@@ -1490,7 +1490,7 @@ func (s TableStyle) line(gtx C, l laidRow) D {
 		}
 		size := image.Pt(width, height+gtx.Dp(1))
 		defer clip.Rect{Max: size}.Push(gtx.Ops).Pop()
-		wash := Wash(c.Accent, 0.16)
+		wash := c.Selected(c.Card)
 		if s.m.Tint != nil {
 			if t.Transposed {
 				for _, cell := range cells {

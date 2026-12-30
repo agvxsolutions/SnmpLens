@@ -19,28 +19,28 @@
     monospace;
 
   /* --- Background --- */
-  --bg-color: #171a19;
-  --bg-light-color: #1c1f1e;
-  --bg-lighter-color: #242827;
-  --bg-disabled: #3a3f3d;
-  --bg-disabled-hover: #474d4b;
+  --bg-color: #1b1e24;
+  --bg-light-color: #23272f;
+  --bg-lighter-color: #2d323c;
+  --bg-disabled: #3f4653;
+  --bg-disabled-hover: #4b5362;
 
   /* --- Border --- */
-  --border-color: #303533;
-  --border-hover: #4e5552;
+  --border-color: #3a404c;
+  --border-hover: #5b6474;
 
   /* --- Text --- */
-  --text-color: #eceae4;
-  --text-light: #d4d2cc;
-  --text-muted: #8e928d;
-  --text-dimmed: #a8aba5;
+  --text-color: #d8dce3;
+  --text-light: #c6cbd5;
+  --text-muted: #9aa2b0;
+  --text-dimmed: #aab1be;
 
   /* --- Overlay (theme-sensitive: white in dark, black in light) --- */
   --hover-overlay: rgba(255, 255, 255, 0.05);
   --hover-overlay-medium: rgba(255, 255, 255, 0.1);
   --hover-overlay-strong: rgba(255, 255, 255, 0.15);
-  --text-on-dark: rgba(255, 255, 255, 0.7);
-  --text-on-dark-dim: rgba(255, 255, 255, 0.5);
+  --text-on-dark: rgba(27, 30, 36, 0.8);
+  --text-on-dark-dim: rgba(27, 30, 36, 0.7);
   --backdrop-color: rgba(0, 0, 0, 0.6);
   --backdrop-color-strong: rgba(0, 0, 0, 0.7);
   --shadow-color: rgba(0, 0, 0, 0.2);
@@ -48,54 +48,54 @@
   --shadow-color-intense: rgba(0, 0, 0, 0.4);
 
   /* --- Accent --- */
-  --accent-color: #63b3d1;
-  --accent-hover-color: #85c6de;
+  --accent-color: #7faad6;
+  --accent-hover-color: #a3c3e4;
   /* A filled control (a primary button, an active toggle) is not the accent a
-     link or a border is drawn in: in the dark theme the accent is light enough
-     to read on the background, and white text on it would not be. */
-  --accent-fill: #2e7a9c;
-  --accent-fill-hover: #286c8a;
-  --text-on-accent: #fff; /* text/icons on a filled accent background */
-  --accent-subtle: rgba(99, 179, 209, 0.06);
-  --accent-subtle-medium: rgba(99, 179, 209, 0.1);
-  --accent-subtle-strong: rgba(99, 179, 209, 0.15);
-  --accent-subtle-intense: rgba(99, 179, 209, 0.25);
-  --accent-border: rgba(99, 179, 209, 0.3);
-  --accent-border-strong: rgba(99, 179, 209, 0.4);
+     link or a border is drawn in, though this palette gives both one blue:
+     light in the dark theme, dark in the light one, and what is written on it is --text-on-accent. */
+  --accent-fill: #7faad6;
+  --accent-fill-hover: #98bbdf;
+  --text-on-accent: #1b1e24; /* text/icons on a filled accent background */
+  --accent-subtle: rgba(127, 170, 214, 0.06);
+  --accent-subtle-medium: rgba(127, 170, 214, 0.1);
+  --accent-subtle-strong: rgba(127, 170, 214, 0.15);
+  --accent-subtle-intense: rgba(127, 170, 214, 0.25);
+  --accent-border: rgba(127, 170, 214, 0.3);
+  --accent-border-strong: rgba(127, 170, 214, 0.4);
 
   /* --- Semantic --- */
-  --success-color: #4cc98b;
-  --success-subtle: rgba(76, 201, 139, 0.08);
-  --success-subtle-medium: rgba(76, 201, 139, 0.15);
-  --success-subtle-strong: rgba(76, 201, 139, 0.2);
-  --success-border: rgba(76, 201, 139, 0.3);
-  --success-border-strong: rgba(76, 201, 139, 0.4);
-  --error-color: #ef6f68;
-  --error-dark: #c8433c;
-  --error-dark-subtle: rgba(200, 67, 60, 0.2);
-  --error-hover: #b13a33;
-  --error-subtle: rgba(239, 111, 104, 0.08);
-  --error-subtle-medium: rgba(239, 111, 104, 0.1);
-  --error-subtle-strong: rgba(239, 111, 104, 0.2);
-  --error-border: rgba(239, 111, 104, 0.3);
-  --error-border-strong: rgba(239, 111, 104, 0.4);
-  --warning-color: #e6b450;
-  --warning-subtle: rgba(230, 180, 80, 0.1);
-  --warning-border: rgba(230, 180, 80, 0.3);
+  --success-color: #8dbb8f;
+  --success-subtle: rgba(141, 187, 143, 0.08);
+  --success-subtle-medium: rgba(141, 187, 143, 0.15);
+  --success-subtle-strong: rgba(141, 187, 143, 0.2);
+  --success-border: rgba(141, 187, 143, 0.3);
+  --success-border-strong: rgba(141, 187, 143, 0.4);
+  --error-color: #e08a84;
+  --error-dark: #e08a84;
+  --error-dark-subtle: rgba(224, 138, 132, 0.2);
+  --error-hover: #e9a39e;
+  --error-subtle: rgba(224, 138, 132, 0.08);
+  --error-subtle-medium: rgba(224, 138, 132, 0.1);
+  --error-subtle-strong: rgba(224, 138, 132, 0.2);
+  --error-border: rgba(224, 138, 132, 0.3);
+  --error-border-strong: rgba(224, 138, 132, 0.4);
+  --warning-color: #d9b36c;
+  --warning-subtle: rgba(217, 179, 108, 0.1);
+  --warning-border: rgba(217, 179, 108, 0.3);
 
   /* Text on a filled success, error or warning colour. Those are light in the
      dark theme, to read on its background, so what is written on them is dark. */
-  --text-on-status: #111413;
+  --text-on-status: #1b1e24;
 
   /* --- Data / Syntax --- */
-  --oid-color: #7cc0da;
-  --oid-subtle: rgba(124, 192, 218, 0.1);
-  --name-color: #e2c07e;
-  --favorites-color: #ffd700;
-  --favorites-subtle: rgba(255, 215, 0, 0.1);
-  --favorites-subtle-strong: rgba(255, 215, 0, 0.2);
-  --favorites-border: rgba(255, 215, 0, 0.3);
-  --favorites-border-strong: rgba(255, 215, 0, 0.4);
+  --oid-color: #b9c7da;
+  --oid-subtle: rgba(185, 199, 218, 0.1);
+  --name-color: #eceff4;
+  --favorites-color: #e6c35c;
+  --favorites-subtle: rgba(230, 195, 92, 0.1);
+  --favorites-subtle-strong: rgba(230, 195, 92, 0.2);
+  --favorites-border: rgba(230, 195, 92, 0.3);
+  --favorites-border-strong: rgba(230, 195, 92, 0.4);
 
   /* --- Spacing (base 4px) --- */
   --space-xs: 4px;
@@ -129,21 +129,21 @@
   color-scheme: light;
 
   /* --- Background --- */
-  --bg-color: #faf9f6;
-  --bg-light-color: #f1efe9;
-  --bg-lighter-color: #e7e4dc;
-  --bg-disabled: #c9c5bb;
-  --bg-disabled-hover: #b3aea3;
+  --bg-color: #f5f3ee;
+  --bg-light-color: #fbfaf7;
+  --bg-lighter-color: #ebe8e1;
+  --bg-disabled: #d9d5cb;
+  --bg-disabled-hover: #cbc6ba;
 
   /* --- Border --- */
-  --border-color: #dad6cc;
-  --border-hover: #a9a49a;
+  --border-color: #ddd9d0;
+  --border-hover: #aca699;
 
   /* --- Text --- */
-  --text-color: #1b1d21;
-  --text-light: #33363b;
-  --text-muted: #62656b;
-  --text-dimmed: #4e5157;
+  --text-color: #2e3440;
+  --text-light: #414857;
+  --text-muted: #5b6270;
+  --text-dimmed: #505766;
 
   /* --- Overlay --- */
   --hover-overlay: rgba(0, 0, 0, 0.04);
@@ -158,44 +158,44 @@
   --shadow-color-intense: rgba(0, 0, 0, 0.25);
 
   /* --- Accent --- */
-  --accent-color: #1a6688;
-  --accent-hover-color: #145470;
-  --accent-fill: #1a6688;
-  --accent-fill-hover: #145470;
-  --text-on-accent: #fff;
-  --accent-subtle: rgba(26, 102, 136, 0.06);
-  --accent-subtle-medium: rgba(26, 102, 136, 0.1);
-  --accent-subtle-strong: rgba(26, 102, 136, 0.15);
-  --accent-subtle-intense: rgba(26, 102, 136, 0.25);
-  --accent-border: rgba(26, 102, 136, 0.3);
-  --accent-border-strong: rgba(26, 102, 136, 0.4);
+  --accent-color: #396ba1;
+  --accent-hover-color: #2c5686;
+  --accent-fill: #396ba1;
+  --accent-fill-hover: #315f91;
+  --text-on-accent: #ffffff;
+  --accent-subtle: rgba(57, 107, 161, 0.06);
+  --accent-subtle-medium: rgba(57, 107, 161, 0.1);
+  --accent-subtle-strong: rgba(57, 107, 161, 0.15);
+  --accent-subtle-intense: rgba(57, 107, 161, 0.25);
+  --accent-border: rgba(57, 107, 161, 0.3);
+  --accent-border-strong: rgba(57, 107, 161, 0.4);
 
   /* --- Semantic --- */
-  --success-color: #126b36;
-  --success-subtle: rgba(18, 107, 54, 0.08);
-  --success-subtle-medium: rgba(18, 107, 54, 0.12);
-  --success-subtle-strong: rgba(18, 107, 54, 0.18);
-  --success-border: rgba(18, 107, 54, 0.3);
-  --success-border-strong: rgba(18, 107, 54, 0.4);
-  --error-color: #ae2f25;
-  --error-dark: #8f2219;
-  --error-dark-subtle: rgba(143, 34, 25, 0.15);
-  --error-hover: #c2362b;
-  --error-subtle: rgba(174, 47, 37, 0.06);
-  --error-subtle-medium: rgba(174, 47, 37, 0.1);
-  --error-subtle-strong: rgba(174, 47, 37, 0.18);
-  --error-border: rgba(174, 47, 37, 0.3);
-  --error-border-strong: rgba(174, 47, 37, 0.4);
-  --warning-color: #865706;
-  --warning-subtle: rgba(134, 87, 6, 0.08);
-  --warning-border: rgba(134, 87, 6, 0.3);
+  --success-color: #3a7448;
+  --success-subtle: rgba(58, 116, 72, 0.08);
+  --success-subtle-medium: rgba(58, 116, 72, 0.12);
+  --success-subtle-strong: rgba(58, 116, 72, 0.18);
+  --success-border: rgba(58, 116, 72, 0.3);
+  --success-border-strong: rgba(58, 116, 72, 0.4);
+  --error-color: #b0443f;
+  --error-dark: #b0443f;
+  --error-dark-subtle: rgba(176, 68, 63, 0.15);
+  --error-hover: #9a3833;
+  --error-subtle: rgba(176, 68, 63, 0.06);
+  --error-subtle-medium: rgba(176, 68, 63, 0.1);
+  --error-subtle-strong: rgba(176, 68, 63, 0.18);
+  --error-border: rgba(176, 68, 63, 0.3);
+  --error-border-strong: rgba(176, 68, 63, 0.4);
+  --warning-color: #8c6012;
+  --warning-subtle: rgba(140, 96, 18, 0.08);
+  --warning-border: rgba(140, 96, 18, 0.3);
 
-  --text-on-status: #fff;
+  --text-on-status: #ffffff;
 
   /* --- Data / Syntax --- */
-  --oid-color: #1a6283;
-  --oid-subtle: rgba(26, 98, 131, 0.08);
-  --name-color: #7c4d00;
+  --oid-color: #3d4f68;
+  --oid-subtle: rgba(61, 79, 104, 0.08);
+  --name-color: #1f242e;
   --favorites-color: #b8860b;
   --favorites-subtle: rgba(184, 134, 11, 0.08);
   --favorites-subtle-strong: rgba(184, 134, 11, 0.15);

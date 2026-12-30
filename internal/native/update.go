@@ -304,9 +304,9 @@ func (u *ui) updateBannerView(gtx C) D {
 	dims := layout.Inset{Left: 16, Right: 16, Top: 10, Bottom: 10}.Layout(gtx, u.updateBody)
 	call := rec.Stop()
 	size := image.Pt(gtx.Constraints.Max.X, dims.Size.Y)
-	paint.FillShape(gtx.Ops, kit.Wash(c.Accent, 0.06), clip.Rect{Max: size}.Op())
+	paint.FillShape(gtx.Ops, kit.Mix(c.Accent, c.Bg, 0.06), clip.Rect{Max: size}.Op())
 	line := gtx.Dp(1)
-	paint.FillShape(gtx.Ops, kit.Wash(c.Accent, 0.3), clip.Rect{Min: image.Pt(0, size.Y-line), Max: size}.Op())
+	paint.FillShape(gtx.Ops, kit.Mix(c.Accent, c.Bg, 0.3), clip.Rect{Min: image.Pt(0, size.Y-line), Max: size}.Op())
 	call.Add(gtx.Ops)
 	return D{Size: size}
 }

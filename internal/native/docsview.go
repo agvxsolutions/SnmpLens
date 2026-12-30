@@ -350,7 +350,7 @@ func (u *ui) docsPressed(gtx C, click *widget.Clickable, lit bool, in layout.Ins
 		r := image.Rectangle{Max: image.Pt(max(dims.Size.X, gtx.Constraints.Min.X), dims.Size.Y)}
 		switch {
 		case lit:
-			kit.Fill(gtx, kit.Wash(u.th.C.Accent, 0.06), r, gtx.Dp(6))
+			kit.Fill(gtx, kit.Mix(u.th.C.Accent, u.th.C.Bg, 0.06), r, gtx.Dp(6))
 		case click.Hovered():
 			kit.Fill(gtx, u.th.C.Hover(), r, gtx.Dp(6))
 		}

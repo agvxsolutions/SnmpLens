@@ -18,26 +18,27 @@ button where it was.
 
 ## The palette
 
-Paper and ink in the light theme, a warm charcoal in the dark one, one accent: a petrol blue between the logo's
-cobalt and a sea green. The tokens are `frontend/src/style.css`'s; the values, per theme:
+This branch wears a soft palette of its own in place of Lagune's petrol: blue-slate greys in the dark theme, cream in
+the light one, and one muted blue for what is filled, chosen or a link, so that green, amber and red are left to say a
+state. The tokens are `frontend/src/style.css`'s; the values, per theme:
 
 | Token | Dark | Light |
 | --- | --- | --- |
-| `--bg-color` | `#171a19` | `#faf9f6` |
-| `--bg-light-color` | `#1c1f1e` | `#f1efe9` |
-| `--bg-lighter-color` | `#242827` | `#e7e4dc` |
-| `--border-color` | `#303533` | `#dad6cc` |
-| `--text-color` | `#eceae4` | `#1b1d21` |
-| `--text-muted` | `#8e928d` | `#62656b` |
-| `--accent-color` | `#63b3d1` | `#1a6688` |
-| `--accent-fill` | `#2e7a9c` | `#1a6688` |
-| `--success-color` | `#4cc98b` | `#126b36` |
-| `--error-color` | `#ef6f68` | `#ae2f25` |
-| `--warning-color` | `#e6b450` | `#865706` |
+| `--bg-color` | `#1b1e24` | `#f5f3ee` |
+| `--bg-light-color` | `#23272f` | `#fbfaf7` |
+| `--bg-lighter-color` | `#2d323c` | `#ebe8e1` |
+| `--border-color` | `#3a404c` | `#ddd9d0` |
+| `--text-color` | `#d8dce3` | `#2e3440` |
+| `--text-muted` | `#9aa2b0` | `#5b6270` |
+| `--accent-color` | `#7faad6` | `#396ba1` |
+| `--accent-fill` | `#7faad6` | `#396ba1` |
+| `--success-color` | `#8dbb8f` | `#3a7448` |
+| `--error-color` | `#e08a84` | `#b0443f` |
+| `--warning-color` | `#d9b36c` | `#8c6012` |
 
 Two pairs are new, and both exist because the dark theme's colours are light. `--accent-color` is what a link, a
 border or an underline is drawn in, light enough to read on the dark background; a filled control is
-`--accent-fill`, dark enough to carry white, with `--text-on-accent`. And what is written on a filled success, error
+`--accent-fill`, which carries `--text-on-accent`: dark in the dark theme, white in the light one. And what is written on a filled success, error
 or warning colour is `--text-on-status`: dark in the dark theme, white in the light one. White on the dark theme's
 green is 2:1. `frontend/tests/contrast.test.mjs` holds both: what each fill may carry, and every pair the theme
 declares at 4.5:1 or more in both themes.

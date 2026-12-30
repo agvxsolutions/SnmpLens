@@ -126,7 +126,7 @@ func (f FieldStyle) Layout(gtx C) D {
 					ph.Layout(g)
 					pm.Stop().Add(gtx.Ops)
 				}
-				selection := Wash(c.Accent, 0.3)
+				selection := Mix(c.Accent, c.Bg, 0.3)
 				return f.th.onLine(gtx, own, size, f.Lines == 0, func(gtx C) D {
 					return f.ed.Layout(gtx, f.th.Shaper, typed, size, colourOp(gtx, c.Text), colourOp(gtx, selection))
 				})
