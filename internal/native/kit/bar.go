@@ -17,7 +17,7 @@ import (
 )
 
 // BarHeight is how high everything in a bar of one line is.
-const BarHeight = unit.Dp(34)
+const BarHeight = controlHeight
 
 // PanelButtonStyle opens a panel: what it is about, what is chosen in it in a
 // quieter voice, how many, and what is wrong.

@@ -103,7 +103,7 @@ func (s *shell) row(address string, box bool) {
 	} else {
 		x += targetColumns[colState] + 20
 	}
-	s.click(x, 125+29*i)
+	s.click(x, 118+int(kit.RowHeight)*i)
 	s.frame()
 }
 

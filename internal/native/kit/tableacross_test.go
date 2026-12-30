@@ -104,8 +104,8 @@ func TestATablesTitlesUnderARow(t *testing.T) {
 	}
 	h.frame(page)
 	h.frame(page)
-	// Nothing is over the first title; four rows of 29 are over the second, and its own.
-	h.click(image.Pt(60, 5*29+14))
+	// Nothing is over the first title; four rows are over the second, and its own.
+	h.click(image.Pt(60, 5*int(RowHeight)+12))
 	h.frame(page)
 	h.frame(page)
 	if !tab.Sort.On || tab.Sort.Col != 0 {

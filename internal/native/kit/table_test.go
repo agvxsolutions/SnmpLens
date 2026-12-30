@@ -58,10 +58,10 @@ func (h *harness) drag(from, to image.Point) {
 	)
 }
 
-// rowY is the middle of line i under the headers, 28 px: a line is as tall
-// as 13 sp of the monospace and its 10 dp of padding, plus the line under
-// it, 29 px.
-func rowY(i int) int { return 28 + i*29 + 14 }
+// rowY is the middle of line i under the headers: a line is as tall
+// as 13 sp of the monospace and its 6 dp of padding, plus the line under
+// it, 25 px.
+func rowY(i int) int { return int(HeadHeight) + i*int(RowHeight) + 12 }
 
 // A press selects a row and says which cell; Ctrl adds one, Shift takes the
 // rows between; the secondary button asks for the cell's menu, taking the

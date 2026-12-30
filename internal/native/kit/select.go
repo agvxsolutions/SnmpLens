@@ -221,22 +221,24 @@ func (st SelectStyle) Layout(gtx C) D {
 	size := unit.Sp(st.th.TextSize - 1)
 	dims := pressed(gtx, &s.button, st.Disabled, func(gtx C) D {
 		m := op.Record(gtx.Ops)
-		dims := layout.Inset{Left: 10, Right: 8, Top: 7, Bottom: 7}.Layout(gtx, func(gtx C) D {
+		dims := layout.Inset{Left: 10, Right: 8}.Layout(gtx, func(gtx C) D {
 			gtx.Constraints.Min.X = gtx.Constraints.Max.X
 			shown := st.th.Label(size, c.Text, label)
 			if st.Halved {
 				shown = shown.Medium()
 			}
-			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-				layout.Rigid(func(gtx C) D {
-					if st.Icon == "" {
-						return D{}
-					}
-					return layout.Inset{Right: 8}.Layout(gtx, func(gtx C) D { return icon.Layout(gtx, st.Icon, 14, c.TextLight) })
-				}),
-				layout.Flexed(1, shown.Layout),
-				layout.Rigid(func(gtx C) D { return icon.Layout(gtx, "chevron-down", 14, c.Muted) }),
-			)
+			return centred(gtx, controlHeight, func(gtx C) D {
+				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+					layout.Rigid(func(gtx C) D {
+						if st.Icon == "" {
+							return D{}
+						}
+						return layout.Inset{Right: 8}.Layout(gtx, func(gtx C) D { return icon.Layout(gtx, st.Icon, 14, c.TextLight) })
+					}),
+					layout.Flexed(1, shown.Layout),
+					layout.Rigid(func(gtx C) D { return icon.Layout(gtx, "chevron-down", 14, c.Muted) }),
+				)
+			})
 		})
 		call := m.Stop()
 		inner := dims.Size

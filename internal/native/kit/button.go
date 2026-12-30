@@ -129,16 +129,16 @@ func (b ButtonStyle) draw(gtx C) D {
 		fade := func(c color.NRGBA) color.NRGBA { c.A = uint8(float32(c.A)*0.5 + 0.5); return c }
 		bg, border, fg = fade(bg), fade(border), fade(fg)
 	}
-	padX, padY, size, iconSize := unit.Dp(14), unit.Dp(8), unit.Sp(b.th.TextSize), unit.Dp(15)
+	padX, height, size, iconSize := unit.Dp(12), controlHeight, unit.Sp(b.th.TextSize-1), unit.Dp(15)
 	if b.Small {
-		padX, padY, size, iconSize = 10, 4, 12, 13
+		padX, height, size, iconSize = 8, smallHeight, 12, 13
 	}
 	if b.Label == "" {
-		padX = padY
+		padX = (height - iconSize) / 2
 	}
 	m := op.Record(gtx.Ops)
 	gtx.Constraints.Min = image.Point{}
-	dims := layout.Inset{Left: padX, Right: padX, Top: padY, Bottom: padY}.Layout(gtx, func(gtx C) D {
+	dims := layout.Inset{Left: padX, Right: padX}.Layout(gtx, func(gtx C) D {
 		var children []layout.FlexChild
 		if b.Icon != "" {
 			children = append(children, layout.Rigid(func(gtx C) D { return icon.Layout(gtx, b.Icon, iconSize, fg) }))
@@ -149,7 +149,7 @@ func (b ButtonStyle) draw(gtx C) D {
 		if b.Label != "" {
 			children = append(children, layout.Rigid(b.th.Label(size, fg, b.Label).Medium().Layout))
 		}
-		return layout.Flex{Alignment: layout.Middle}.Layout(gtx, children...)
+		return centred(gtx, height, func(gtx C) D { return layout.Flex{Alignment: layout.Middle}.Layout(gtx, children...) })
 	})
 	call := m.Stop()
 	inner := dims.Size

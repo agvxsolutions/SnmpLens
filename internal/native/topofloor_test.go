@@ -54,7 +54,7 @@ func TestAMapIsGatheredByPlace(t *testing.T) {
 	}
 	// The core is over the server, and stays so.
 	core, srv := *p.pos[floorCore], *p.pos[floorServer]
-	if core.X != srv.X || srv.Y-core.Y != rowHeight {
+	if core.X != srv.X || math.Abs(srv.Y-core.Y-rowHeight) > 0.01 {
 		t.Errorf("the core is at %v and the server at %v", core, srv)
 	}
 	p.choose(chosen{node: floorCore})

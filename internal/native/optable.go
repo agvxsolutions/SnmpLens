@@ -600,9 +600,9 @@ func (u *ui) tableView(gtx C, c *resultCard) D {
 		func(gtx C) D {
 			// The header and a line a row, or turned round a line a column
 			// with no header, up to a screenful; past that it scrolls.
-			h := gtx.Dp(28) + len(c.rows)*gtx.Dp(29)
+			h := gtx.Dp(kit.HeadHeight) + len(c.rows)*gtx.Dp(kit.RowHeight)
 			if o.transposed {
-				h = len(m.Columns) * gtx.Dp(29)
+				h = len(m.Columns) * gtx.Dp(kit.RowHeight)
 			}
 			h = min(h+gtx.Dp(2), gtx.Dp(460))
 			gtx.Constraints.Min.Y, gtx.Constraints.Max.Y = h, h

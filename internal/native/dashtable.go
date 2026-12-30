@@ -13,7 +13,6 @@ import (
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/text"
-	"gioui.org/unit"
 
 	"SnmpLens/internal/native/kit"
 	"SnmpLens/pkg/preset"
@@ -53,8 +52,8 @@ type tableLines struct {
 var tableRows = map[string]int{preset.SizeSmall: 6, preset.SizeNormal: 12, preset.SizeLarge: 24}
 
 const (
-	tableHead = unit.Dp(28)
-	tableRow  = unit.Dp(29)
+	tableHead = kit.HeadHeight
+	tableRow  = kit.RowHeight
 )
 
 // ofColumn is the drawing of a column's cells: its unit, its words and its

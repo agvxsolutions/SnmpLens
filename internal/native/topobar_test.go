@@ -8,6 +8,7 @@ import (
 
 	"gioui.org/io/key"
 
+	"SnmpLens/internal/native/kit"
 	"SnmpLens/pkg/layers"
 )
 
@@ -124,7 +125,7 @@ func TestTheBarIsOneLine(t *testing.T) {
 		g := s.gtx
 		g.Constraints.Max = image.Pt(width, 800)
 		d := s.u.mapToolbar(g)
-		if d.Size.X != width || width >= 700 && d.Size.Y != 34 || d.Size.Y > 78 {
+		if d.Size.X != width || width >= 700 && d.Size.Y != int(kit.BarHeight) || d.Size.Y > 78 {
 			t.Errorf("%d wide, the bar is %v", width, d.Size)
 		}
 		s.u.network.topo.bar.pop.Close()

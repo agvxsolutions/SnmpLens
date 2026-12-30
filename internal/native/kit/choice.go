@@ -114,20 +114,19 @@ func (s SegmentedStyle) Layout(gtx C) D {
 			m := op.Record(gtx.Ops)
 			g := gtx
 			g.Constraints.Min = image.Point{}
-			pad := unit.Dp(5)
-			if s.Stretch {
-				pad = 9
-			}
-			dims := layout.Inset{Left: side, Right: side, Top: pad, Bottom: pad}.Layout(g, func(gtx C) D {
-				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
-					layout.Rigid(func(gtx C) D {
-						if i >= len(icons) || icons[i] == "" {
-							return D{}
-						}
-						return layout.Inset{Right: 6}.Layout(gtx, func(gtx C) D { return icon.Layout(gtx, icons[i], 15, fg) })
-					}),
-					layout.Rigid(s.th.Label(12, fg, label).Bold().Layout),
-				)
+			// The border takes a line above and one below.
+			dims := layout.Inset{Left: side, Right: side}.Layout(g, func(gtx C) D {
+				return centred(gtx, controlHeight-2, func(gtx C) D {
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Rigid(func(gtx C) D {
+							if i >= len(icons) || icons[i] == "" {
+								return D{}
+							}
+							return layout.Inset{Right: 6}.Layout(gtx, func(gtx C) D { return icon.Layout(gtx, icons[i], 15, fg) })
+						}),
+						layout.Rigid(s.th.Label(12, fg, label).Bold().Layout),
+					)
+				})
 			})
 			opts[i] = placed{m.Stop(), dims.Size, click, on}
 			h, wide = max(h, dims.Size.Y), wide+dims.Size.X+gtx.Dp(1)
@@ -305,7 +304,7 @@ func (t TabsStyle) tab(gtx C, i int, tab Tab) D {
 // its hint.
 func (t TabsStyle) content(gtx C, tab Tab, on bool, fg color.NRGBA) D {
 	c := t.th.C
-	return layout.Inset{Left: 14, Right: 14, Top: 9, Bottom: 10}.Layout(gtx, func(gtx C) D {
+	return layout.Inset{Left: 12, Right: 12, Top: 6, Bottom: 7}.Layout(gtx, func(gtx C) D {
 		var row []layout.FlexChild
 		if tab.Icon != "" {
 			row = append(row,

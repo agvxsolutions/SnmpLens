@@ -20,7 +20,8 @@ button where it was.
 
 This branch wears a soft palette of its own in place of Lagune's petrol: blue-slate greys in the dark theme, cream in
 the light one, and one muted blue for what is filled, chosen or a link, so that green, amber and red are left to say a
-state. The tokens are `frontend/src/style.css`'s; the values, per theme:
+state. Controls are 28 dp tall and a table's row about 24 (`internal/native/kit/density.go`). The tokens are
+`frontend/src/style.css`'s; the values, per theme:
 
 | Token | Dark | Light |
 | --- | --- | --- |

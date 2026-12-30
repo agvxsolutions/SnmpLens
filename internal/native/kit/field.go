@@ -95,50 +95,56 @@ func (f FieldStyle) Layout(gtx C) D {
 	size := unit.Sp(f.th.TextSize - 1)
 
 	m := op.Record(gtx.Ops)
-	dims := layout.Inset{Left: 10, Right: 10, Top: 7, Bottom: 7}.Layout(gtx, func(gtx C) D {
+	inset := layout.Inset{Left: 10, Right: 10}
+	if f.Lines > 0 {
+		inset.Top, inset.Bottom = 6, 6
+	}
+	dims := inset.Layout(gtx, func(gtx C) D {
 		align := layout.Middle
 		if f.Lines > 0 {
 			align = layout.Start
 		}
-		return layout.Flex{Alignment: align}.Layout(gtx,
-			layout.Rigid(func(gtx C) D {
-				if f.Icon == "" {
-					return D{}
-				}
-				return layout.Inset{Right: 8}.Layout(gtx, func(gtx C) D { return icon.Layout(gtx, f.Icon, 14, c.Muted) })
-			}),
-			layout.Flexed(1, func(gtx C) D {
-				gtx.Constraints.Min.X = gtx.Constraints.Max.X
-				if f.Lines > 0 {
-					// A line is the text's size and a third.
-					gtx.Constraints.Min.Y = min(gtx.Constraints.Max.Y, gtx.Sp(size)*4/3*f.Lines)
-				}
-				// The placeholder sits under the editor while there is no text.
-				if f.ed.Len() == 0 && f.Placeholder != "" && !f.Settled {
-					ph := f.th.Label(size, c.Muted, f.Placeholder)
-					ph.Face = own
-					if f.Lines > 0 {
-						ph.MaxLines = 0
+		return centred(gtx, controlHeight, func(gtx C) D {
+			return layout.Flex{Alignment: align}.Layout(gtx,
+				layout.Rigid(func(gtx C) D {
+					if f.Icon == "" {
+						return D{}
 					}
-					pm := op.Record(gtx.Ops)
-					g := gtx
-					g.Constraints.Min = image.Point{}
-					ph.Layout(g)
-					pm.Stop().Add(gtx.Ops)
-				}
-				selection := Mix(c.Accent, c.Bg, 0.3)
-				return f.th.onLine(gtx, own, size, f.Lines == 0, func(gtx C) D {
-					return f.ed.Layout(gtx, f.th.Shaper, typed, size, colourOp(gtx, c.Text), colourOp(gtx, selection))
-				})
-			}),
-			layout.Rigid(func(gtx C) D {
-				if f.Said == "" {
-					return D{}
-				}
-				gtx.Constraints.Min = image.Point{}
-				return layout.Inset{Left: 8}.Layout(gtx, f.th.Label(size-1, c.Muted, f.Said).Layout)
-			}),
-		)
+					return layout.Inset{Right: 8}.Layout(gtx, func(gtx C) D { return icon.Layout(gtx, f.Icon, 14, c.Muted) })
+				}),
+				layout.Flexed(1, func(gtx C) D {
+					gtx.Constraints.Min.X = gtx.Constraints.Max.X
+					if f.Lines > 0 {
+						// A line is the text's size and a third.
+						gtx.Constraints.Min.Y = min(gtx.Constraints.Max.Y, gtx.Sp(size)*4/3*f.Lines)
+					}
+					// The placeholder sits under the editor while there is no text.
+					if f.ed.Len() == 0 && f.Placeholder != "" && !f.Settled {
+						ph := f.th.Label(size, c.Muted, f.Placeholder)
+						ph.Face = own
+						if f.Lines > 0 {
+							ph.MaxLines = 0
+						}
+						pm := op.Record(gtx.Ops)
+						g := gtx
+						g.Constraints.Min = image.Point{}
+						ph.Layout(g)
+						pm.Stop().Add(gtx.Ops)
+					}
+					selection := Mix(c.Accent, c.Bg, 0.3)
+					return f.th.onLine(gtx, own, size, f.Lines == 0, func(gtx C) D {
+						return f.ed.Layout(gtx, f.th.Shaper, typed, size, colourOp(gtx, c.Text), colourOp(gtx, selection))
+					})
+				}),
+				layout.Rigid(func(gtx C) D {
+					if f.Said == "" {
+						return D{}
+					}
+					gtx.Constraints.Min = image.Point{}
+					return layout.Inset{Left: 8}.Layout(gtx, f.th.Label(size-1, c.Muted, f.Said).Layout)
+				}),
+			)
+		})
 	})
 	call := m.Stop()
 	inner := dims.Size

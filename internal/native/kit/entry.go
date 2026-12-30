@@ -62,7 +62,7 @@ func (e EntryStyle) Layout(gtx C) D {
 	return pressed(gtx, e.click, e.Disabled, func(gtx C) D {
 		gtx.Constraints.Min.X = gtx.Constraints.Max.X
 		m := op.Record(gtx.Ops)
-		dims := layout.Inset{Left: entryPad, Right: entryPad, Top: 7, Bottom: 7}.Layout(gtx, func(gtx C) D {
+		dims := layout.Inset{Left: entryPad, Right: entryPad, Top: 5, Bottom: 5}.Layout(gtx, func(gtx C) D {
 			gtx.Constraints.Min.X = gtx.Constraints.Max.X
 			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 				layout.Rigid(func(gtx C) D {

@@ -257,7 +257,7 @@ func (n NavStyle) item(gtx C, i int, item NavItem) D {
 			fg = c.Text
 		}
 		m := op.Record(gtx.Ops)
-		dims := layout.Inset{Left: 12, Right: 12, Top: 9, Bottom: 9}.Layout(gtx, func(gtx C) D {
+		dims := layout.Inset{Left: 12, Right: 12, Top: 6, Bottom: 6}.Layout(gtx, func(gtx C) D {
 			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 				layout.Rigid(func(gtx C) D { return icon.Layout(gtx, item.Icon, 15, fg) }),
 				layout.Rigid(layout.Spacer{Width: 9}.Layout),
