@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, agvx]
   pull_request:
-    branches: [main]
+    branches: [main, agvx]
   # Twice a week on main, with nothing pushed. govulncheck and npm audit float,
   # so a commit that passed is checked again against advisories published since:
   # one in code SnmpLens calls fails here rather than waiting for the next push.
