@@ -394,8 +394,8 @@ func (t *mibTree) rowOf(x *mib.Node) int {
 	return -1
 }
 
-// toggle unfolds or folds row i; unfolded in the compact view, its whole
-// chain is, as expandCompactPath does.
+// toggle unfolds or folds row i; unfolded, the single children under it are
+// too, as expandCompactPath does: no chain is to be clicked through.
 func (t *mibTree) toggle(i int) {
 	start := t.starts[i]
 	if key := t.openKey(start); t.open[key] {
@@ -408,11 +408,9 @@ func (t *mibTree) toggle(i int) {
 
 func (t *mibTree) unfold(start *mib.Node) {
 	t.open[t.openKey(start)] = true
-	if t.compact {
-		for n := start; len(t.kidsOf(n)) == 1; {
-			n = t.kidsOf(n)[0]
-			t.open[t.openKey(n)] = true
-		}
+	for n := start; len(t.kidsOf(n)) == 1; {
+		n = t.kidsOf(n)[0]
+		t.open[t.openKey(n)] = true
 	}
 }
 

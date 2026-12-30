@@ -41,7 +41,8 @@ func TestTheSizesDraggedAreKeptOnceTheySettle(t *testing.T) {
 	s.u.panel.width, s.u.editor.table.height = 480, unit.Dp(260)
 	s.u.targets.left.width, s.u.targets.right.width = 260, 500
 	s.u.targets.table.SetWidths(map[string]unit.Dp{"name": 300})
-	s.u.setByModule(true)
+	s.u.setByModule(false)
+	s.u.mib.compact, s.u.mib.details = true, false
 	s.frame()
 	s.app.stateMu.Lock()
 	_, early := s.app.state[nativeLayoutKey]
@@ -57,7 +58,22 @@ func TestTheSizesDraggedAreKeptOnceTheySettle(t *testing.T) {
 		defer s.app.stateMu.Unlock()
 		return json.Unmarshal([]byte(s.app.state[nativeLayoutKey]), &kept) == nil
 	})
-	if !kept.equal(nativeLayout{MibPanelWidth: 480, ProblemsHeight: 260, TargetsSide: 260, TargetsPane: 500, MibByModule: true, TargetsColumns: map[string]unit.Dp{"name": 300}}) {
+	if !kept.equal(nativeLayout{MibPanelWidth: 480, ProblemsHeight: 260, TargetsSide: 260, TargetsPane: 500, MibSingleTree: true, MibCompact: true, MibDetails: true, TargetsColumns: map[string]unit.Dp{"name": 300}}) {
 		t.Errorf("kept %+v", kept)
+	}
+}
+
+// The MIB tree opens divided by module, a row a node, the details folded, until
+// a person has it otherwise.
+func TestTheTreeIsShownAsItWasLeft(t *testing.T) {
+	u := newShell(t, 1280).u
+	for raw, want := range map[string][3]bool{
+		``: {true, false, true},
+		`{"mibSingleTree":true,"mibCompact":true,"mibDetails":true}`: {false, true, false},
+	} {
+		u.adoptLayout(readNativeLayout(raw))
+		if got := [3]bool{u.mib.byModule, u.mib.compact, u.mib.details}; got != want {
+			t.Errorf("%q: by module, compact, details folded: %v, want %v", raw, got, want)
+		}
 	}
 }

@@ -60,10 +60,10 @@ func (u *ui) treeActions(gtx C) D {
 }
 
 // breadcrumb is the chosen node's path from the root, each name above it a
-// way back to it.
+// way back to it. It is the compact view's: a row a node, the tree is the path.
 func (u *ui) breadcrumb(gtx C) D {
 	t := &u.mib
-	if t.sel == nil {
+	if t.sel == nil || !t.compact {
 		return D{}
 	}
 	path := t.ancestry(t.sel)

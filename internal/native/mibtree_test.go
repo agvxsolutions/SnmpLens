@@ -60,6 +60,35 @@ func rowNamed(t *mibTree, label string) int {
 	return -1
 }
 
+// A row a node: unfolding one opens the chain of single children under it, so
+// that nothing is clicked through.
+func TestUnfoldingOpensAChainOfSingleChildren(t *testing.T) {
+	tr := loaded()
+	tr.compact = false
+	tr.open = map[string]bool{}
+	tr.flatten()
+	tr.toggle(0)
+	tr.flatten()
+	want := []string{"iso", "  org", "    dod", "      internet", "        mgmt", "          mib-2", "            system", "            interfaces"}
+	if got := labels(tr); strings.Join(got, "|") != strings.Join(want, "|") {
+		t.Errorf("open:\n%q\nwant\n%q", got, want)
+	}
+}
+
+// The path above the tree is the compact view's: a row a node, the rows say it.
+func TestTheBreadcrumbIsTheCompactViews(t *testing.T) {
+	s := newShell(t, 1400)
+	u := s.u
+	u.mib.load(mib.MibLoadResponse{Tree: testTree()})
+	u.mib.choose(u.mib.byOID["1.3.6.1.2.1.1.5"], true)
+	for _, compact := range []bool{false, true} {
+		u.mib.compact = compact
+		if drawn := u.breadcrumb(s.gtx).Size.Y > 0; drawn != compact {
+			t.Errorf("compact %v: drawn %v", compact, drawn)
+		}
+	}
+}
+
 // The compact view folds a chain of single children into the row it ends on,
 // and unfolding the row unfolds the chain; switched off, every node is a row.
 func TestTheCompactViewFoldsTheChains(t *testing.T) {
