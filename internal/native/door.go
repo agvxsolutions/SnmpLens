@@ -16,6 +16,7 @@ import (
 	"SnmpLens/internal/native/icon"
 	"SnmpLens/internal/native/kit"
 	"SnmpLens/internal/team"
+	"SnmpLens/pkg/updater"
 )
 
 // The door is how somebody comes back to the server their window works on: over the
@@ -195,9 +196,9 @@ var published = regexp.MustCompile(`^v\d+\.\d+\.\d+$`)
 
 func releasePage(version string) string {
 	if !published.MatchString(version) {
-		return "https://github.com/SnmpLens/SnmpLens/releases"
+		return updater.ReleasesPage
 	}
-	return "https://github.com/SnmpLens/SnmpLens/releases/tag/" + version
+	return updater.ReleasesPage + "/tag/" + version
 }
 
 // doorTitle names what stands between the two.

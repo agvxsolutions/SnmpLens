@@ -152,7 +152,7 @@ func NewApp(mibs, presets fs.FS) *App {
 	return &App{
 		mibs:    mibs,
 		presets: presets,
-		updater: updater.NewService("SnmpLens", "SnmpLens"),
+		updater: updater.NewService(updater.Owner, updater.Repo),
 	}
 }
 

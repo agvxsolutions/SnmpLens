@@ -140,7 +140,7 @@ func (c *serverCommand) release(ctx context.Context, r runningServer, file strin
 	size, published := int64(-1), ""
 	switch file {
 	case "":
-		src := updater.NewService("SnmpLens", "SnmpLens").Published("")
+		src := updater.NewService(updater.Owner, updater.Repo).Published("")
 		latest, err := src.Latest(ctx)
 		if err != nil {
 			return nil, nil, fmt.Errorf("%w. Without the Internet, bring %s of a release here, and name it", err, updater.BundleFile)
@@ -359,7 +359,7 @@ func (c *serverCommand) updateBack() error {
 // updateLook is "server update --check": what a file is, or which release is the latest.
 func (c *serverCommand) updateLook(ctx context.Context, file string) error {
 	if file == "" {
-		latest, err := updater.NewService("SnmpLens", "SnmpLens").Published("").Latest(ctx)
+		latest, err := updater.NewService(updater.Owner, updater.Repo).Published("").Latest(ctx)
 		if err != nil {
 			return err
 		}

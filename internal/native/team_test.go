@@ -534,7 +534,7 @@ func TestTheDoorIsAllThereIsUntilTheServerIsRead(t *testing.T) {
 	s.settle("whether there is an update", func() bool { return !s.u.upd.looking })
 	s.wants("The server runs SnmpLens v1.18.0 and this window v1.17.0, which is too old for it.")
 	s.push(&d.get)
-	if opened != "https://github.com/SnmpLens/SnmpLens/releases/tag/v1.18.0" {
+	if opened != "https://github.com/agvxsolutions/SnmpLens/releases/tag/v1.18.0" {
 		t.Errorf("opened %q", opened)
 	}
 	s.u.upd.checked(updater.UpdateInfo{Available: true, From: updater.FromServer, CanSelfApply: true, CurrentVersion: "1.17.0", LatestVersion: "1.18.0"})
