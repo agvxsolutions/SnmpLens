@@ -435,7 +435,7 @@ func (u *ui) linePill(gtx C, line []f32.Point, text string, edge color.NRGBA, un
 		whole += length(line[k].Sub(line[k-1]))
 	}
 	m := op.Record(gtx.Ops)
-	dims := u.th.Label(unit2sp(gtx, size), c.Text, text).Bold().Layout(lgtx)
+	dims := u.th.Drawn(unit2sp(gtx, size), c.Text, text).Bold().Layout(lgtx)
 	call := m.Stop()
 	high := dims.Size.Y + int(size*0.3)
 	wide := max(high, dims.Size.X+int(size*0.9))

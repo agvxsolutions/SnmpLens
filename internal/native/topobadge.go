@@ -64,7 +64,7 @@ func (u *ui) drawBadges(gtx C, at func(topoPoint) f32.Point, unit float32, shown
 			gap, wide, high := int(3*unit), 0, 0
 			for _, b := range badges {
 				m := op.Record(gtx.Ops)
-				dims := u.th.Label(unit2sp(gtx, size), faded(c.Text, k), b.text).Bold().Layout(lgtx)
+				dims := u.th.Drawn(unit2sp(gtx, size), faded(c.Text, k), b.text).Bold().Layout(lgtx)
 				pills = append(pills, pill{m.Stop(), dims.Size})
 				wide += dims.Size.X + int(size*0.8) + gap
 				high = max(high, dims.Size.Y+int(size*0.2))

@@ -390,7 +390,7 @@ func (u *ui) drawHeld(gtx C, at func(topoPoint) f32.Point, unit float32, shown f
 		o, r := at(p.motion.at(id, gtx.Now)), p.drawnRadius(id, unit)
 		edge := c.Kind(p.heldColour(held, c))
 		m := op.Record(gtx.Ops)
-		dims := u.th.Label(unit2sp(gtx, size), faded(c.Text, k), "+"+strconv.Itoa(len(held))).Bold().Layout(lgtx)
+		dims := u.th.Drawn(unit2sp(gtx, size), faded(c.Text, k), "+"+strconv.Itoa(len(held))).Bold().Layout(lgtx)
 		call := m.Stop()
 		high := dims.Size.Y + int(size*0.2)
 		wide := max(high, dims.Size.X+int(size*0.7))
@@ -431,7 +431,7 @@ func (u *ui) drawCoreNames(gtx C, at func(topoPoint) f32.Point, unit float32, sh
 			continue
 		}
 		m := op.Record(gtx.Ops)
-		dims := u.th.Label(10.5, faded(c.Text, k), p.nameOf(p.byID[id], &u.anon)).Layout(lgtx)
+		dims := u.th.Drawn(10.5, faded(c.Text, k), p.nameOf(p.byID[id], &u.anon)).Layout(lgtx)
 		call := m.Stop()
 		pad := gtx.Dp(2)
 		box := image.Rectangle{Max: dims.Size.Add(image.Pt(2*pad, 0))}.Add(image.Pt(int(o.X)-dims.Size.X/2-pad, int(o.Y+r)+pad))

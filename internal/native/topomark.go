@@ -277,7 +277,7 @@ func (u *ui) drawLitNames(gtx C, lits map[string]lit, at func(topoPoint) f32.Poi
 		}
 		o, r := at(p.motion.at(n.ID, gtx.Now)), p.drawnRadius(n.ID, unit)
 		m := op.Record(gtx.Ops)
-		dims := u.th.Label(unit2sp(gtx, size), faded(col, l.k), p.nameOf(n, &u.anon)).Bold().Layout(lgtx)
+		dims := u.th.Drawn(unit2sp(gtx, size), faded(col, l.k), p.nameOf(n, &u.anon)).Bold().Layout(lgtx)
 		call := m.Stop()
 		if unit > 0 {
 			p.labelW[n.ID] = float64(float32(dims.Size.X) / 2 / unit)

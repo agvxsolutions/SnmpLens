@@ -881,7 +881,7 @@ func (u *ui) topoDraw(gtx C) {
 			// The label under it, on the background so that a line does not run
 			// through it: the webview's paint-order stroke.
 			m := op.Record(gtx.Ops)
-			dims := th.Label(unit2sp(gtx, 12*unit), faded(c.Text, k), p.nameOf(n, &u.anon)).Layout(lgtx)
+			dims := th.Drawn(unit2sp(gtx, 12*unit), faded(c.Text, k), p.nameOf(n, &u.anon)).Layout(lgtx)
 			call := m.Stop()
 			if unit > 0 {
 				p.labelW[n.ID] = float64(float32(dims.Size.X) / 2 / unit)
@@ -911,7 +911,7 @@ func (u *ui) topoDraw(gtx C) {
 				col = c.Kind(kit.StateWarn)
 			}
 			m := op.Record(gtx.Ops)
-			dims := th.Label(unit2sp(gtx, 10*unit), faded(c.OnStatus, k), mark).Bold().Layout(lgtx)
+			dims := th.Drawn(unit2sp(gtx, 10*unit), faded(c.OnStatus, k), mark).Bold().Layout(lgtx)
 			call := m.Stop()
 			h := int(15 * unit)
 			w := max(h, dims.Size.X+int(7*unit))
@@ -1164,7 +1164,7 @@ func (u *ui) drawPorts(gtx C, i int, at func(topoPoint) f32.Point, unit float32,
 			return
 		}
 		m := op.Record(gtx.Ops)
-		dims := u.th.Code(unit2sp(gtx, 10*unit), c.Text, port).Layout(lgtx)
+		dims := u.th.DrawnCode(unit2sp(gtx, 10*unit), c.Text, port).Layout(lgtx)
 		call := m.Stop()
 		// Past the circle, and past the name when the link leaves downwards.
 		away := 34.0

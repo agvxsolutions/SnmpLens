@@ -208,7 +208,7 @@ func (u *ui) diagramDrawing(gtx C, v *diagramView, d diagram, size image.Point) 
 		g := gtx
 		g.Constraints = layout.Exact(r.Size())
 		if n.More > 0 {
-			layout.Center.Layout(g, u.th.Label(11, c.Muted, u.tr.T("mibLibrary.diagram.more", "count", n.More)).Layout)
+			layout.Center.Layout(g, u.th.Drawn(11, c.Muted, u.tr.T("mibLibrary.diagram.more", "count", n.More)).Layout)
 			stack.Pop()
 			continue
 		}
@@ -275,7 +275,7 @@ func (u *ui) diagramBox(gtx C, n diagNode, hover, dim bool) {
 	}
 	cx, cy, rad := gtx.Dp(13), size.Y/2, gtx.Dp(4)
 	paint.FillShape(gtx.Ops, fade(dot, alpha), clip.Ellipse{Min: image.Pt(cx-rad, cy-rad), Max: image.Pt(cx+rad, cy+rad)}.Op(gtx.Ops))
-	l := u.th.Code(11, fade(ink, alpha), n.Label)
+	l := u.th.DrawnCode(11, fade(ink, alpha), n.Label)
 	if n.Root {
 		l = l.Bold()
 	}
@@ -300,7 +300,7 @@ func (u *ui) diagramLegend(gtx C, indexed, cycles bool) D {
 			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 				layout.Rigid(swatch),
 				layout.Rigid(layout.Spacer{Width: 5}.Layout),
-				layout.Rigid(th.Label(11, c.Muted, label).Layout),
+				layout.Rigid(th.Drawn(11, c.Muted, label).Layout),
 			)
 		}
 	}

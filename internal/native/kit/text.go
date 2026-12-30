@@ -35,7 +35,7 @@ type LabelStyle struct {
 
 // Label is a line of text in the interface's face.
 func (th *Theme) Label(size unit.Sp, col color.NRGBA, s string) LabelStyle {
-	return LabelStyle{th: th, Text: s, Size: size, Colour: col, Face: Typeface, MaxLines: 1}
+	return LabelStyle{th: th, Text: s, Size: textStep(size), Colour: col, Face: Typeface, MaxLines: 1}
 }
 
 // Body is a line of body text in the text colour.
@@ -46,7 +46,7 @@ func (th *Theme) Body(s string) LabelStyle {
 // Code is a line in the monospace: an OID, a value, an identifier.
 func (th *Theme) Code(size unit.Sp, col color.NRGBA, s string) LabelStyle {
 	l := th.Label(size, col, s)
-	l.Face = Mono
+	l.Face, l.Size = Mono, codeStep(size)
 	return l
 }
 

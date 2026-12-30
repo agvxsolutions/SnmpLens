@@ -85,14 +85,13 @@ func (f FieldStyle) Layout(gtx C) D {
 	}
 	gtx.Constraints.Min.X = gtx.Constraints.Max.X
 	gtx.Constraints.Min.Y = 0
-	own := font.Typeface(Typeface)
+	own, size := font.Typeface(Typeface), textStep(unit.Sp(f.th.TextSize-1))
 	if f.Mono {
-		own = Mono
+		own, size = Mono, codeStep(unit.Sp(f.th.TextSize-1))
 	}
 	// What is typed is anybody's: in the system's faces past Latin, as a
 	// label shows it afterwards.
 	typed := font.Font{Typeface: f.th.stacks[own].theirs}
-	size := unit.Sp(f.th.TextSize - 1)
 
 	m := op.Record(gtx.Ops)
 	inset := layout.Inset{Left: 10, Right: 10}
@@ -120,7 +119,7 @@ func (f FieldStyle) Layout(gtx C) D {
 					}
 					// The placeholder sits under the editor while there is no text.
 					if f.ed.Len() == 0 && f.Placeholder != "" && !f.Settled {
-						ph := f.th.Label(size, c.Muted, f.Placeholder)
+						ph := f.th.Drawn(size, c.Muted, f.Placeholder)
 						ph.Face = own
 						if f.Lines > 0 {
 							ph.MaxLines = 0

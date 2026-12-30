@@ -580,7 +580,7 @@ func (u *ui) planUnder(gtx C, at func(topoPoint) f32.Point, unit float32, over m
 		}
 		k := shown(d.ID) * p.motion.there(d.ID, gtx.Now)
 		m := op.Record(gtx.Ops)
-		dims := u.th.Label(unit2sp(gtx, 10*unit), faded(c.Muted, k), text).Layout(lgtx)
+		dims := u.th.Drawn(unit2sp(gtx, 10*unit), faded(c.Muted, k), text).Layout(lgtx)
 		call := m.Stop()
 		top := o.Y + p.drawnRadius(d.ID, unit) + (nameUnder+5)*unit
 		if _, ok := over[d.ID]; ok {

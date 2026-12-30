@@ -412,7 +412,7 @@ func (u *ui) drawTags(gtx C, areas []mapArea, at func(topoPoint) f32.Point, unit
 		}
 		var pieces []piece
 		write := func(text string, col, fill color.NRGBA, bold bool, sp float32) {
-			l := th.Label(unit2sp(gtx, sp), faded(col, a.there), text)
+			l := th.Drawn(unit2sp(gtx, sp), faded(col, a.there), text)
 			if bold {
 				l = l.Bold()
 			}

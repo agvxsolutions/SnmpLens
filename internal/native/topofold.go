@@ -518,7 +518,7 @@ func (u *ui) drawFold(gtx C, f *mapFold, o f32.Point, grow float32, k float64, u
 		side, size = 0, inside*0.95
 	}
 	m := op.Record(gtx.Ops)
-	dims := u.th.Label(unit2sp(gtx, max(size, 7*p.dp)), faded(c.Text, k), strconv.Itoa(len(f.ids))).Bold().Layout(lgtx)
+	dims := u.th.Drawn(unit2sp(gtx, max(size, 7*p.dp)), faded(c.Text, k), strconv.Itoa(len(f.ids))).Bold().Layout(lgtx)
 	call := m.Stop()
 	top := o.Y - (side+float32(dims.Size.Y))/2
 	if side > 0 {
@@ -535,7 +535,7 @@ func (u *ui) drawFold(gtx C, f *mapFold, o f32.Point, grow float32, k float64, u
 	at := image.Pt(int(o.X+0.5*r), int(o.Y-r))
 	for _, mark := range foldMarks(count) {
 		m := op.Record(gtx.Ops)
-		dims := u.th.Label(unit2sp(gtx, min(max(10.5*unit, float32(gtx.Sp(10))), float32(gtx.Sp(15)))), faded(c.OnStatus, k), mark.text).Bold().Layout(lgtx)
+		dims := u.th.Drawn(unit2sp(gtx, min(max(10.5*unit, float32(gtx.Sp(10))), float32(gtx.Sp(15)))), faded(c.OnStatus, k), mark.text).Bold().Layout(lgtx)
 		call := m.Stop()
 		high := dims.Size.Y + gtx.Dp(1)
 		box := image.Rect(0, 0, max(high, dims.Size.X+int(0.7*float32(high))), high).Add(at.Sub(image.Pt(0, high/2)))

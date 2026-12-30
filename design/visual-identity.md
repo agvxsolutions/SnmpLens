@@ -56,6 +56,10 @@ system's, they were drawn with holes on macOS (#345), in two faces a word on Win
 which has none. What else is written in Chinese, or in any script past Latin, is a device's or a person's, and the
 system's fonts draw it.
 
+The native window's sizes are 14 for the text, 13 for the monospace, 12 for labels, notes and headers and 18 for titles,
+kept in one place: a page asks for a size and the kit answers with its step (`internal/native/kit/scale.go`). Only the
+drawings, the network map and the dependency diagram, draw at the size they ask for (`Drawn`).
+
 ## What comes with the native window
 
 Drawn in Gio, the window does what a webview could not, and these are part of the identity rather than extras:

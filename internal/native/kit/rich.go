@@ -46,7 +46,7 @@ type RichStyle struct {
 
 // Rich is a paragraph of spans in the interface's face.
 func (th *Theme) Rich(size unit.Sp, col color.NRGBA, spans ...Span) RichStyle {
-	return RichStyle{th: th, Spans: spans, Size: size, Colour: col}
+	return RichStyle{th: th, Spans: spans, Size: textStep(size), Colour: col}
 }
 
 // richWord is what a line is broken between: a word of a span, or a code
