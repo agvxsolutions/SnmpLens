@@ -12,3 +12,6 @@
   `UPDATER_PRIVATE_KEY` of the environment `release`.
 - A release is tried first: `gh workflow run release.yml --ref agvx -f version=vX.Y.1NN` builds every package and
   publishes nothing.
+- **No macOS here**: neither `ci.yml` nor `release.yml` has its line of the matrix, nor the release its packages, since
+  a runner for it was waited for longer than all the rest took. The steps that package it stay, run by nothing, so that a merge has less to
+  settle. A merge that brings the lines back is to be undone there.

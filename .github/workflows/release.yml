@@ -34,8 +34,6 @@ jobs:
         include:
           - os: windows-latest
             platform: windows/amd64
-          - os: macos-latest
-            platform: darwin/universal
           # The image CI tests on, named rather than `ubuntu-latest`: a
           # binary links against the glibc and WebKitGTK of the image it is
           # built on, and `latest` moved to 26.04 while CI stayed on 24.04 —
@@ -382,8 +380,6 @@ jobs:
             SnmpLens-windows-amd64-portable.zip \
             SnmpLens-windows-amd64-setup.exe \
             SnmpLens-windows-amd64.exe \
-            SnmpLens-macos-universal.zip \
-            SnmpLens-macos-universal.dmg \
             SnmpLens-linux-amd64.tar.gz \
             SnmpLens-linux-amd64.deb \
             SnmpLens-linux-amd64.rpm \
@@ -409,7 +405,7 @@ jobs:
           echo "A dry run of $RELEASE_TAG." > SnmpLens-notes.md
           {
             echo "version ${RELEASE_TAG}"
-            sha256sum SnmpLens-windows-* SnmpLens-macos-* SnmpLens-linux-* SnmpLens-compose.yaml SnmpLens-notes.md
+            sha256sum SnmpLens-windows-* SnmpLens-linux-* SnmpLens-compose.yaml SnmpLens-notes.md
           } > SnmpLens-checksums.txt
           cat SnmpLens-checksums.txt
 
@@ -506,7 +502,7 @@ jobs:
         run: |
           {
             echo "version ${GITHUB_REF_NAME}"
-            sha256sum SnmpLens-windows-* SnmpLens-macos-* SnmpLens-linux-* SnmpLens-compose.yaml SnmpLens-notes.md
+            sha256sum SnmpLens-windows-* SnmpLens-linux-* SnmpLens-compose.yaml SnmpLens-notes.md
           } > SnmpLens-checksums.txt
           cat SnmpLens-checksums.txt
 
@@ -585,8 +581,6 @@ jobs:
             artifacts/SnmpLens-windows-amd64.exe
             artifacts/SnmpLens-windows-amd64-setup.exe
             artifacts/SnmpLens-windows-amd64-portable.zip
-            artifacts/SnmpLens-macos-universal.dmg
-            artifacts/SnmpLens-macos-universal.zip
             artifacts/SnmpLens-linux-amd64
             artifacts/SnmpLens-linux-amd64.deb
             artifacts/SnmpLens-linux-amd64.rpm
@@ -608,8 +602,6 @@ jobs:
             artifacts/SnmpLens-windows-amd64-portable.zip
             artifacts/SnmpLens-windows-amd64-setup.exe
             artifacts/SnmpLens-windows-amd64.exe
-            artifacts/SnmpLens-macos-universal.zip
-            artifacts/SnmpLens-macos-universal.dmg
             artifacts/SnmpLens-linux-amd64.tar.gz
             artifacts/SnmpLens-linux-amd64.deb
             artifacts/SnmpLens-linux-amd64.rpm
