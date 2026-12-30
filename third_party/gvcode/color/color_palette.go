@@ -18,11 +18,22 @@ import (
 type Color struct {
 	val uint32
 	op  op.CallOp
+	// first is painted before val, over the same shape, when its alpha is
+	// not zero.
+	first color.NRGBA
 }
 
 func MakeColor(val color.NRGBA) Color {
 	v := uint32(uint32(val.R)<<24 | uint32(val.G)<<16 | uint32(val.B)<<8 | uint32(val.A))
 	return Color{val: v}
+}
+
+// Over returns c painted over first, both over the shape c fills: a text's
+// edges, covered twice, come out heavier.
+func (c Color) Over(first color.NRGBA) Color {
+	c.first = first
+	c.op = op.CallOp{}
+	return c
 }
 
 func (c Color) NRGBA() color.NRGBA {
@@ -41,6 +52,10 @@ func (c *Color) Op(ops *op.Ops) op.CallOp {
 		ops = new(op.Ops)
 	}
 	m := op.Record(ops)
+	if c.first.A > 0 {
+		paint.ColorOp{Color: c.first}.Add(ops)
+		paint.PaintOp{}.Add(ops)
+	}
 	paint.ColorOp{Color: c.NRGBA()}.Add(ops)
 	c.op = m.Stop()
 	return c.op

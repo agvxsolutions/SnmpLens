@@ -4,6 +4,7 @@ import (
 	"gioui.org/f32"
 	"image"
 	"image/color"
+	"math"
 
 	"gioui.org/font"
 	"gioui.org/layout"
@@ -104,11 +105,40 @@ func (th *Theme) onLine(gtx C, face font.Typeface, size unit.Sp, one bool, w lay
 	return dims
 }
 
-// colourOp is the material text is painted with.
+// colourOp is the material text is painted with. Gio blends a glyph's edges in
+// linear light, where dark text on a light ground comes out thinner than a
+// browser draws it: the light theme read as set in a lighter weight. Text is
+// painted by adding its material inside the glyphs' outline and painting, so a
+// material that paints once itself covers the edges again, by as much as the
+// ink is dark, and moves nothing: the metrics are the face's own.
 func colourOp(gtx C, col color.NRGBA) op.CallOp {
 	m := op.Record(gtx.Ops)
+	if again := InkAgain(col); again.A > 0 {
+		paint.ColorOp{Color: again}.Add(gtx.Ops)
+		paint.PaintOp{}.Add(gtx.Ops)
+	}
 	paint.ColorOp{Color: col}.Add(gtx.Ops)
 	return m.Stop()
+}
+
+// InkAgain is what a dark ink is painted with a first time: whole at black,
+// nothing from a quarter of white's luminance up. Between, an edge half
+// covered comes out near the grey half way between the ink and the page.
+func InkAgain(col color.NRGBA) color.NRGBA {
+	col.A = uint8(float64(col.A)*max(0, 1-4*luminance(col)) + 0.5)
+	return col
+}
+
+// luminance is a colour's relative luminance, 0 to 1, as WCAG defines it.
+func luminance(col color.NRGBA) float64 {
+	linear := func(v uint8) float64 {
+		s := float64(v) / 255
+		if s <= 0.04045 {
+			return s / 12.92
+		}
+		return math.Pow((s+0.055)/1.055, 2.4)
+	}
+	return 0.2126*linear(col.R) + 0.7152*linear(col.G) + 0.0722*linear(col.B)
 }
 
 // Fill paints a rectangle, rounded by r.

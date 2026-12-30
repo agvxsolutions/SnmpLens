@@ -30,5 +30,9 @@ glyphs it was there to mark. A line's decorations are now split once and painted
 before the text and the underlines, borders and squiggles after it. `TestADecorationsBackgroundIsUnderTheText`
 draws one off screen and fails when the text is gone; it is skipped where there is no GPU to draw with.
 
+**A text's colour can be painted twice** (`color/color_palette.go`, `Color.Over`). Gio blends in linear light, which
+thins dark text on a light ground; the kit covers its edges again (`InkAgain`, `internal/native/kit/text.go`), and the
+editor's text is painted by gvcode, so its colours carry the first coat. `TestAColourOverAnotherPaintsBoth` holds it.
+
 Its tests are a module of their own, so the repository's `go test ./...` does not reach them:
 `cd third_party/gvcode && go test ./...`, which `ci.yml` runs beside the rest.

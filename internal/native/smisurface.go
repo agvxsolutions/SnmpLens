@@ -159,6 +159,11 @@ func newSMISurface(th *kit.Theme) *smiSurface {
 	return s
 }
 
+// inkColour is a text's colour as the kit paints text: a dark one twice over.
+func inkColour(col color.NRGBA) gvcolor.Color {
+	return gvcolor.MakeColor(col).Over(kit.InkAgain(col))
+}
+
 // style gives the surface the theme's colours: smiLanguage.js's
 // HighlightStyle by the kit's names for the same variables.
 func (s *smiSurface) style(th *kit.Theme) {
@@ -168,12 +173,12 @@ func (s *smiSurface) style(th *kit.Theme) {
 	s.styled, s.dark = true, th.C.Dark
 	c := th.C
 	cs := syntax.ColorScheme{}
-	cs.Foreground = gvcolor.MakeColor(c.Text)
+	cs.Foreground = inkColour(c.Text)
 	cs.Background = gvcolor.MakeColor(c.Bg)
 	// --accent-subtle over the page, mixed as the window mixes a wash.
 	cs.SelectColor = gvcolor.MakeColor(kit.Mix(c.Accent, c.Bg, 0.3))
 	cs.LineColor = gvcolor.MakeColor(lineWash(c))
-	cs.LineNumberColor = gvcolor.MakeColor(c.Dimmed)
+	cs.LineNumberColor = inkColour(c.Dimmed)
 	none := gvcolor.Color{}
 	for _, st := range []struct {
 		class string
@@ -190,7 +195,7 @@ func (s *smiSurface) style(th *kit.Theme) {
 		{"op", 0, c.Favourite},
 		{"pun", 0, c.Muted},
 	} {
-		cs.AddStyle(syntax.StyleScope("smi."+st.class), st.style, gvcolor.MakeColor(st.col), none)
+		cs.AddStyle(syntax.StyleScope("smi."+st.class), st.style, inkColour(st.col), none)
 	}
 	s.ed.WithOptions(gvcode.WithColorScheme(cs))
 	s.colour()

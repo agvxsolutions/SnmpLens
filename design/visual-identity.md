@@ -60,6 +60,9 @@ The native window's sizes are 14 for the text, 13 for the monospace, 12 for labe
 kept in one place: a page asks for a size and the kit answers with its step (`internal/native/kit/scale.go`). Only the
 drawings, the network map and the dependency diagram, draw at the size they ask for (`Drawn`).
 
+Gio blends in linear light, which thins dark text on a light ground, so the window covers a dark ink's edges twice
+(`InkAgain`, `kit/text.go`): the light theme then reads at the weight a browser gives it.
+
 ## What comes with the native window
 
 Drawn in Gio, the window does what a webview could not, and these are part of the identity rather than extras:
