@@ -5,7 +5,6 @@ import (
 	"image/color"
 	"io"
 	"log"
-	"math"
 	"runtime"
 	"strings"
 	"unicode"
@@ -203,27 +202,10 @@ func (s *smiSurface) style(th *kit.Theme) {
 	s.mark(c)
 }
 
-// lineWash is --hover-overlay, the active line's: white at 5% in the dark
-// theme, black at 4% in the light one. It must be translucent — gvcode paints
-// it over the gutter, and an opaque one hides the line's number — and Gio
-// blends in linear light, so the alpha is the one that gives, over the page,
-// the colour the stylesheet's blend gives.
-func lineWash(c kit.Colours) color.NRGBA {
-	over, f := color.NRGBA{R: 255, G: 255, B: 255, A: 255}, 0.05
-	if !c.Dark {
-		over, f = color.NRGBA{A: 255}, 0.04
-	}
-	lin := func(v uint8) float64 {
-		x := float64(v) / 255
-		if x <= 0.04045 {
-			return x / 12.92
-		}
-		return math.Pow((x+0.055)/1.055, 2.4)
-	}
-	target := kit.Mix(over, c.Bg, f)
-	a := (lin(target.G) - lin(c.Bg.G)) / (lin(over.G) - lin(c.Bg.G))
-	return kit.Wash(over, min(max(a, 0), 1))
-}
+// lineWash is --hover-overlay over the page, the active line's. It must be
+// translucent: gvcode paints it over the gutter, and an opaque one hides the
+// line's number.
+func lineWash(c kit.Colours) color.NRGBA { return c.HoverOver(c.Bg) }
 
 // setText replaces the text, its history with it: opening another file never
 // lets an undo walk back into the previous one.

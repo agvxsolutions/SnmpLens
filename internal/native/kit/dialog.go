@@ -271,7 +271,7 @@ func (n NavStyle) item(gtx C, i int, item NavItem) D {
 		r := image.Rectangle{Max: dims.Size}
 		switch {
 		case on:
-			Fill(gtx, c.Selected(c.Bg), r, gtx.Dp(5))
+			Fill(gtx, c.Selected(c.Cell), r, gtx.Dp(5))
 		case click.Hovered():
 			Fill(gtx, c.Hover(), r, gtx.Dp(5))
 		}

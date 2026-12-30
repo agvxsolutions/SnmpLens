@@ -7,6 +7,7 @@ package kit
 import (
 	"image"
 	"image/color"
+	"math"
 
 	"gioui.org/font"
 	"gioui.org/io/event"
@@ -131,12 +132,31 @@ func backdrop(dark bool) color.NRGBA {
 	return Wash(RGB(0), 0.4)
 }
 
-// Hover is --hover-overlay: white over the dark theme, black over the light.
-func (c Colours) Hover() color.NRGBA {
+// Hover is --hover-overlay: white at 5% over the dark theme, black at 4% over
+// the light, on a card.
+func (c Colours) Hover() color.NRGBA { return c.HoverOver(c.Card) }
+
+// HoverOver is Hover on ground.
+func (c Colours) HoverOver(ground color.NRGBA) color.NRGBA {
 	if c.Dark {
-		return color.NRGBA{R: 0xff, G: 0xff, B: 0xff, A: 13}
+		return overlay(RGB(0xffffff), ground, 0.05)
 	}
-	return color.NRGBA{A: 10}
+	return overlay(RGB(0), ground, 0.04)
+}
+
+// overlay is over, translucent, giving on ground what a stylesheet's blend at f
+// gives. Gio blends in linear light, where 5% of white over a dark ground is a
+// light grey.
+func overlay(over, ground color.NRGBA, f float64) color.NRGBA {
+	lin := func(v uint8) float64 {
+		x := float64(v) / 255
+		if x <= 0.04045 {
+			return x / 12.92
+		}
+		return math.Pow((x+0.055)/1.055, 2.4)
+	}
+	a := (lin(Mix(over, ground, f).G) - lin(ground.G)) / (lin(over.G) - lin(ground.G))
+	return Wash(over, min(max(a, 0), 1))
 }
 
 // Selected is a selected row's background, over ground: a little of the accent,

@@ -119,21 +119,21 @@ func (u *ui) recentUpdate(gtx C) {
 	}
 }
 
-// opColours are shared.css's --op-color, one an operation.
-var opColours = map[string]color.NRGBA{
-	"GET":     kit.RGB(0x2563eb),
-	"GETNEXT": kit.RGB(0x0891b2),
-	"GETBULK": kit.RGB(0x7c3aed),
-	"WALK":    kit.RGB(0x16a34a),
-	"SET":     kit.RGB(0xd97706),
-}
-
-// opColour is an operation's colour, the accent for one it does not know.
+// opColour is an operation's colour, the accent for one it does not know: the
+// theme's own, since shared.css's --op-color are too dark for the dark theme.
 func (u *ui) opColour(name string) color.NRGBA {
-	if c, ok := opColours[name]; ok {
-		return c
+	c := u.th.C
+	switch name {
+	case "GETNEXT":
+		return seriesColour(2, c.Dark)
+	case "GETBULK":
+		return seriesColour(6, c.Dark)
+	case "WALK":
+		return c.Good
+	case "SET":
+		return c.Warn
 	}
-	return u.th.C.Accent
+	return c.Accent
 }
 
 // opBadge is .op-badge: the operation's name in its colour, washed and

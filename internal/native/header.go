@@ -284,10 +284,10 @@ func (u *ui) versionSwitch() layout.Widget {
 func (u *ui) statusItem(gtx C, glyph, label, word string, on, compact bool) D {
 	c := u.th.C
 	fg := c.Muted
-	chipBg, chipFg := kit.Wash(blackOrWhite(c.Dark), 0.1), c.Muted
+	chipBg, chipFg := kit.Mix(blackOrWhite(c.Dark), c.Card, 0.1), c.Muted
 	if on {
 		fg = c.Good
-		chipBg, chipFg = kit.Wash(c.Good, 0.2), c.Good
+		chipBg, chipFg = kit.Mix(c.Good, c.Card, 0.16), c.Good
 	}
 	row := []layout.FlexChild{
 		layout.Rigid(func(gtx C) D { return icon.Layout(gtx, glyph, 14, fg) }),

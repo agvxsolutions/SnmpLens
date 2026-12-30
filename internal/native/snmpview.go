@@ -64,7 +64,7 @@ func (u *ui) credBanner(gtx C) D {
 	})
 	call := m.Stop()
 	r := image.Rectangle{Max: dims.Size}
-	kit.Fill(gtx, kit.Wash(col, 0.14), r, gtx.Dp(6))
+	kit.Fill(gtx, kit.Mix(col, th.C.Card, 0.14), r, gtx.Dp(6))
 	kit.Fill(gtx, col, image.Rect(0, 0, gtx.Dp(3), dims.Size.Y), 0)
 	call.Add(gtx.Ops)
 	return dims

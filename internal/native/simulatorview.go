@@ -187,7 +187,7 @@ func (u *ui) modelIcon(gtx C, category, model string, size unit.Dp) D {
 // simChip is .chip: a word on a wash.
 func (u *ui) simChip(gtx C, s string, warn bool) D {
 	c := u.th.C
-	fg, bg := c.Muted, kit.Wash(blackOrWhite(c.Dark), 0.1)
+	fg, bg := c.Muted, kit.Mix(blackOrWhite(c.Dark), c.Cell, 0.1)
 	if warn {
 		fg, bg = c.Warn, kit.Mix(c.Warn, c.Card, 0.14)
 	}

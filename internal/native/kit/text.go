@@ -409,7 +409,7 @@ func (th *Theme) Tag(gtx C, col color.NRGBA, s string) D {
 	m := op.Record(gtx.Ops)
 	dims := layout.Inset{Left: 7, Right: 7, Top: 2, Bottom: 2}.Layout(gtx, th.Label(11, col, s).Bold().Layout)
 	call := m.Stop()
-	Fill(gtx, Wash(col, 0.2), image.Rectangle{Max: dims.Size}, gtx.Dp(3))
+	Fill(gtx, Mix(col, th.C.Cell, 0.16), image.Rectangle{Max: dims.Size}, gtx.Dp(3))
 	call.Add(gtx.Ops)
 	return dims
 }

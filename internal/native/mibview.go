@@ -212,7 +212,7 @@ func (u *ui) kindColour(kind string) color.NRGBA {
 	case "scalar":
 		return c.OID
 	case "table":
-		return kit.RGB(0x9b59b6)
+		return seriesColour(6, c.Dark)
 	case "column":
 		return c.Good
 	case "notification":

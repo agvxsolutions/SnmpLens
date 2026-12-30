@@ -489,7 +489,7 @@ func (u *ui) navBar(gtx C, nav kit.NavStyle, across bool) D {
 	if across {
 		gtx.Constraints.Min.X = gtx.Constraints.Max.X
 	} else {
-		gtx.Constraints.Max.X = gtx.Dp(190)
+		gtx.Constraints.Max.X = gtx.Dp(206)
 		gtx.Constraints.Min = gtx.Constraints.Max
 	}
 	m := op.Record(gtx.Ops)
@@ -761,7 +761,7 @@ func (u *ui) anonActive(gtx C) D {
 	})
 	call := m.Stop()
 	r := image.Rectangle{Max: dims.Size}
-	kit.Fill(gtx, kit.Wash(col, 0.14), r, gtx.Dp(4))
+	kit.Fill(gtx, kit.Mix(col, th.C.Card, 0.14), r, gtx.Dp(4))
 	kit.Fill(gtx, col, image.Rect(0, 0, gtx.Dp(3), dims.Size.Y), 0)
 	call.Add(gtx.Ops)
 	return dims
