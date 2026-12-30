@@ -115,9 +115,9 @@ func TestTheEmbeddedFacesAreTheWindows(t *testing.T) {
 		slices.Sort(got[family])
 	}
 	want := map[string][]string{
-		"Inter":          {"Medium", "Normal", "SemiBold"},
-		"JetBrains Mono": {"Normal"},
-		han:              {"Bold", "Medium", "Normal"},
+		"Inter":      {"Medium", "Normal", "SemiBold"},
+		"Geist Mono": {"Normal"},
+		han:          {"Bold", "Medium", "Normal"},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("the embedded faces are %v, want %v", got, want)

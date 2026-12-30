@@ -4,8 +4,7 @@ License beside it.
 
 - Inter 4.1 (https://github.com/rsms/inter, release `v4.1`, `extras/ttf/`): Regular, Medium and SemiBold, the weights
   the window draws in.
-- JetBrains Mono 2.304 (https://github.com/JetBrains/JetBrainsMono, release `v2.304`, `fonts/ttf/`): Regular, for
-  OIDs and names.
+- Geist Mono 1.700 (https://github.com/vercel/geist-font, `fonts/GeistMono/ttf/`): Regular, for OIDs and names.
 - Noto Sans SC 2.004 (https://github.com/notofonts/noto-cjk, tag `Sans2.004`, `Sans/SubsetOTF/SC/`): Regular, Medium
   and Bold, cut to the characters of `frontend/src/i18n/zh.json` and of the simulated devices that come with SnmpLens
   (`pkg/simulator/devices`), and named `SnmpLens Han`, since it is not Noto Sans SC

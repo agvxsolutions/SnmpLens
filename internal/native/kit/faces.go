@@ -21,7 +21,7 @@ const (
 	// Chinese interface the characters it is written in.
 	Typeface = "Inter, " + han
 	// Mono is --font-mono: OIDs, values and identifiers.
-	Mono = "JetBrains Mono, " + han
+	Mono = "Geist Mono, " + han
 	// han is Noto Sans SC, cut to those characters (fonts/han.py).
 	han = "SnmpLens Han"
 )
@@ -83,7 +83,7 @@ func newStacks(faces []font.FontFace) map[font.Typeface]stack {
 	}
 	return map[font.Typeface]stack{
 		Typeface: {[]*gotext.Font{one["Inter"], one[han]}, "Inter, " + systemFonts + ", " + han},
-		Mono:     {[]*gotext.Font{one["JetBrains Mono"], one[han]}, "JetBrains Mono, " + systemFonts + ", " + han},
+		Mono:     {[]*gotext.Font{one["Geist Mono"], one[han]}, "Geist Mono, " + systemFonts + ", " + han},
 	}
 }
 

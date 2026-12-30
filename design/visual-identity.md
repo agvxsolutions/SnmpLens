@@ -46,7 +46,7 @@ declares at 4.5:1 or more in both themes.
 
 ## The type
 
-Inter for the interface and JetBrains Mono for every OID, value and identifier (`--font-mono`), both variable fonts
+Inter for the interface and Geist Mono for every OID, value and identifier (`--font-mono`), both variable fonts
 embedded in Latin and Latin Extended, under the OFL beside the files: the application runs offline and draws the same
 on the three systems. There used to be four monospace stacks (`Courier New` among them); there is one token.
 
